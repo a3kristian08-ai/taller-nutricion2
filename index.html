@@ -2,36 +2,9 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Desafío de dados: ¡Resuelve el caso!</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:#eef5f1;color:#1f2937;font-family:ui-sans-serif,system-ui,sans-serif}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.fade{animation:fade .35s ease}
-input,textarea{background-color:#fff;color:#111827;-webkit-text-fill-color:#111827;color-scheme:light}
-</style></head>
-<body><div id="root"></div>
-<script>
-const {useState,useEffect,useMemo,useRef}=React;
-const html=htm.bind(React.createElement);
-const ADMIN="5904";
-async function getDb(){
- if(window.claude&&window.claude.use){try{const d=await window.claude.use("db");if(d)return d}catch(e){}}
- const C=window.FIREBASE_CONFIG;
- if(window.firebase&&C&&C.apiKey&&C.projectId){try{
-  firebase.initializeApp(C);const fs=firebase.firestore();
-  return{collection:n=>({add:o=>fs.collection(n).add(o),onSnapshot:(ok,er)=>fs.collection(n).onSnapshot(ok,er)}),
-   doc:p=>{const r=fs.doc(p);return{update:o=>r.update(o),delete:()=>r.delete()}}};
- }catch(e){}}
- return null}
-const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"");
 <style>
 :root{--bg:#f0f7f6;--card:#fff;--ink:#12302b;--mut:#587570;--g:#1b9a68;--b:#1f7fc4;--o:#f08a24;--soft:#e1f1ee;--line:#cfe3de;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -74,6 +47,16 @@ textarea{min-height:140px;margin-top:10px;resize:vertical}textarea:focus,input:f
 .nv{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.q{font-size:1.15rem;font-style:italic;border-left:6px solid var(--o);padding:10px 16px;background:var(--soft);border-radius:12px;margin:10px 0}
 </style></head><body><div class="w"><div class="hero"><h1>DESAFÍO DE DADOS: ¡RESUELVE EL CASO!</h1><p>Analiza, decide y plantea soluciones desde el asesoramiento nutricional.</p></div><div id="bn" class="bn" style="margin-top:14px">Conectando con la base de datos compartida…</div><div id="app"></div></div>
 <script>
+async function getDb(){
+ if(window.claude&&window.claude.use){try{const d=await window.claude.use("db");if(d)return d}catch(e){}}
+ const C=window.FIREBASE_CONFIG;
+ if(window.firebase&&C&&C.apiKey&&C.projectId){try{
+  if(!firebase.apps.length)firebase.initializeApp(C);
+  const fs=firebase.firestore(),cl=o=>JSON.parse(JSON.stringify(o));
+  const D=p=>{const r=fs.doc(p);return{set:o=>r.set(cl(o)),update:o=>r.update(cl(o)),get:()=>r.get(),delete:()=>r.delete(),onSnapshot:(ok,er)=>r.onSnapshot(ok,er)}};
+  return{doc:D,collection:n=>{const c=fs.collection(n);return{add:o=>c.add(cl(o)),onSnapshot:(ok,er)=>c.onSnapshot(ok,er)}}};
+ }catch(e){console.error("Firebase:",e)}}
+ return null}
 var CASES=[
 ["Mariana","Mariana tiene 38 años, pesa 96 kg y mide 1.65 m. Trabaja como asistente administrativa y pasa la mayor parte del día sentada. Generalmente omite el almuerzo debido a sus responsabilidades laborales. Cuando tiene tiempo, compra comida preparada y consume bebidas azucaradas con frecuencia. Al llegar a casa suele tener mucha hambre y termina comiendo grandes cantidades durante la noche. Ha intentado seguir diferentes dietas para bajar de peso, pero suele abandonarlas porque considera que no tiene suficiente tiempo para organizar sus comidas. Durante la consulta expresa: «Yo quiero bajar de peso, pero entre el trabajo y las responsabilidades de mi casa no tengo tiempo para cuidarme».",
 ["Identificar el principal obstáculo","x"]],
@@ -93,7 +76,7 @@ var $=function(i){return document.getElementById(i)},DB=null,U=null,S={uid:null,
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function bn(m,w){var b=$("bn");b.textContent=m;b.className="bn"+(w?" w2":"")}
 function done(){return S.items.length==3&&S.items.every(function(i){return i.r&&i.r.trim()})}
-function save(now){if(!DB||!S.uid){return}clearTimeout(tmr);var f=function(){DB.doc("submissions/"+S.uid).set({grupo:S.grupo,caso:S.caso,items:S.items,estado:done()?"COMPLETADO":"EN PROGRESO",equipo:S.team||null,a2:S.a2||null,estado2:S.a2&&S.a2.fin.d?"COMPLETADO":S.a2&&S.a2.ok?"EN PROGRESO":"PENDIENTE",updated:Date.now()}).then(function(){bn("✓ Respuestas guardadas y enviadas a la docente.")},function(){bn("No se pudo guardar (¿tienes permiso de Colaborador en este enlace?). Copia tus respuestas aparte.",1)})};now?f():tmr=setTimeout(f,700)}
+function save(now){if(!DB||!S.uid){return}clearTimeout(tmr);var f=function(){DB.doc("submissions/"+S.uid).set({grupo:S.grupo,caso:S.caso,items:S.items,estado:done()?"COMPLETADO":"EN PROGRESO",equipo:S.team||null,a2:S.a2||null,estado2:S.a2&&S.a2.fin.d?"COMPLETADO":S.a2&&S.a2.ok?"EN PROGRESO":"PENDIENTE",updated:Date.now()}).then(function(){bn("✓ Respuestas guardadas y enviadas a la docente.")},function(){bn("No se pudo guardar (revisa tu conexión y las reglas de Firebase). Copia tus respuestas aparte.",1)})};now?f():tmr=setTimeout(f,700)}
 function home(){app.innerHTML="";var c=el("div","c");c.appendChild(el("h2","","Selecciona tu grupo"));var g=el("div","gr");
 for(var i=1;i<=5;i++)(function(i){var b=el("button","gb","Grupo "+i);b.onclick=function(){if(S.grupo!=i)S.team=null;S.grupo=i;team()};if(S.caso>=0&&i!=S.grupo)b.disabled=true;g.appendChild(b)})(i);
 c.appendChild(g);var l=el("button","lk","Acceso docente");l.onclick=gate;c.appendChild(l);app.appendChild(c);if(S.grupo)app.appendChild(nav(null,function(){S.team&&S.team.n&&S.team.n.trim()?pick():team()},1))}
@@ -205,12 +188,12 @@ function gate(){app.innerHTML="";var c=el("div","c");c.appendChild(el("h2","","A
 b.onclick=function(){if(i.value==="5904")panel();else m.textContent="Código incorrecto."};c.appendChild(b);c.appendChild(m);var v=el("button","lk","← Volver");v.onclick=home;c.appendChild(v);app.appendChild(c)}
 function latest(g){var l=subs.filter(function(s){return s.grupo==g}).sort(function(a,b){return b.updated-a.updated});return l[0]||null}
 function badge(s){return el("span","st "+(!s?"no":s.estado=="COMPLETADO"?"ok":"pr"),!s?"Sin iniciar":s.estado=="COMPLETADO"?"Completado":"En progreso")}
-function panel(){if(!DB){app.innerHTML="";app.appendChild(el("div","c","La base compartida no está disponible. Abre este enlace con tu cuenta de Claude (propietaria o editora) para ver las respuestas."));return}
+function panel(){if(!DB){app.innerHTML="";app.appendChild(el("div","c","La base de datos no está conectada. Revisa config.js y las reglas de Firestore para ver las respuestas."));return}
 app.innerHTML="";app.appendChild(el("h2","","Panel docente · Avance de los 5 grupos"));var bar=el("div","row"),
 sm=el("button","btn s","⬇ Descargar resumen"),ex=el("button","btn s","Salir");bar.appendChild(sm);bar.appendChild(ex);app.appendChild(bar);var rb=el("div");app.appendChild(rb);resetUI(rb,function(){return 0},"Reiniciar TODOS los grupos");var g=el("div","pg");app.appendChild(g);var det=el("div");app.appendChild(det);
 ex.onclick=function(){if(unsub)unsub();home()};
 sm.onclick=async function(){var t="RESUMEN · DESAFÍO DE DADOS\n";for(var i=1;i<=5;i++){var s=latest(i);t+="\n=== GRUPO "+i+" ===\n";if(!s){t+="Sin iniciar\n";continue}t+="Equipo: "+((s.equipo&&s.equipo.n)||"(sin nombre)")+" · Integrantes: "+((s.equipo&&s.equipo.m||[]).filter(Boolean).join(", "))+" · Caso: "+CN(s.caso)+" · Estado: "+s.estado+"\n";s.items.forEach(function(it){t+="\nN.º "+it.n+". "+NM[it.n-1]+"\n"+IN[s.caso][it.n-1]+"\nRespuesta: "+(it.r||"(sin respuesta)")+"\n"});if(s.a2&&s.a2.ok){var NL=String.fromCharCode(10);t+=NL+"-- MISIÓN 5A ("+s.estado2+") --"+NL;s.a2.st.forEach(function(x,i){t+=NL+STG[i]+" ["+(x.d?"completada":"pendiente")+"]"+NL+"Situación: "+T2[s.caso][i][0]+NL+"Respuesta: "+(x.r||"(sin respuesta)")+NL});t+=NL+"Reflexión final ["+(s.a2.fin.d?"entregada":"pendiente")+"]: "+QF[s.caso]+NL+"Respuesta: "+(s.a2.fin.r||"(sin respuesta)")+NL}}
-try{var d=await window.claude.use("downloads");await d.save({filename:"resumen-grupos.txt",data:t})}catch(e){bn("No se pudo descargar el resumen.",1)}};
+try{if(window.claude&&window.claude.use){var d=await window.claude.use("downloads");await d.save({filename:"resumen-grupos.txt",data:t})}else{var bl=new Blob([t],{type:"text/plain;charset=utf-8"}),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download="resumen-grupos.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000)}}catch(e){bn("No se pudo descargar el resumen.",1)}};
 var sel=0,fb={};function draw(){g.innerHTML="";for(var i=1;i<=5;i++)(function(i){var s=latest(i),c=el("div","c pc");c.appendChild(el("b","","Grupo "+i+(s&&s.equipo&&s.equipo.n?" · "+s.equipo.n:"")));c.appendChild(document.createTextNode(" "));c.appendChild(badge(s));
 c.appendChild(el("div","",s?"Caso: "+CN(s.caso)+" · "+s.items.length+"/3 desafíos":"Aún no ha ingresado"));if(s)c.appendChild(el("div","",s.items.map(function(it){return "N.º "+it.n+" "+NM[it.n-1]}).join(" · ")));
 if(s&&s.equipo&&s.equipo.m&&s.equipo.m.filter(Boolean).length)c.appendChild(el("div","","👥 "+s.equipo.m.filter(Boolean).join(", ")));if(s&&s.a2&&s.a2.ok)c.appendChild(el("div","","Misión 5A: "+s.a2.st.filter(function(x){return x.d}).length+"/5 etapas · reflexión "+(s.a2.fin.d?"entregada":"pendiente")));c.onclick=function(){sel=i;detail()};g.appendChild(c)})(i);if(sel)ans()}
@@ -232,7 +215,7 @@ function save(){}
 function rebuild(){S.caso=META.caso>=0?META.caso:-1;S.team=META.equipo||null;
 S.items=Object.keys(ROLLS).map(function(k){return ROLLS[k]}).sort(function(a,b){return a.ts<b.ts?-1:1}).slice(0,3).map(function(x){return{n:x.n,ts:x.ts,r:(ANS["d"+x.n]||{}).r||""}});
 var a=a2();a.ok=META.ok?1:0;a.st=[0,1,2,3,4].map(function(i){var x=ANS["s"+i]||{};return{r:x.r||"",d:x.d?1:0,ts:x.ts||""}});var f=ANS.fin||{};a.fin={r:f.r||"",d:f.d?1:0,ts:f.ts||""}}
-function w(path,data,key,now){if(!DB||!S.grupo)return;clearTimeout(tms[key]);var f=function(){tms[key]=0;DB.doc(path).set(data).then(function(){bn("✓ Sincronizado con tu equipo en tiempo real.")},function(){bn("No se pudo guardar (¿tienes permiso de Colaborador en este enlace?).",1)})};if(now)f();else tms[key]=setTimeout(f,700)}
+function w(path,data,key,now){if(!DB||!S.grupo)return;clearTimeout(tms[key]);var f=function(){tms[key]=0;DB.doc(path).set(data).then(function(){bn("✓ Sincronizado con tu equipo en tiempo real.")},function(){bn("No se pudo guardar (revisa tu conexión y las reglas de Firebase).",1)})};if(now)f();else tms[key]=setTimeout(f,700)}
 function wMeta(now){META.grupo=S.grupo;META.updated=Date.now();w(gp(),META,"m",now)}
 function wAns(k,now){ANS[k].updated=Date.now();w(gp()+"/ans/"+k,ANS[k],"a"+k,now)}
 function leave(){unsubs.forEach(function(u){try{u()}catch(e){}});unsubs=[];META={caso:-1,ok:0,equipo:null};ROLLS={};ANS={};BIND={};S.a2=null;S.items=[];S.caso=-1;S.team=null}
@@ -321,7 +304,6 @@ await DB.doc(p).delete().catch(no);await DB.doc("feedback/"+id).delete().catch(n
 if(!g0||S.grupo==g0){leave();S.grupo=0;try{localStorage.removeItem("grp")}catch(e){}}
 w2.textContent="✓ Reiniciado. Los dispositivos conectados volverán a pedir nombre de equipo y caso.";b.hidden=false}catch(e){w2.textContent="No se pudo reiniciar: "+((e&&e.message)||"error");b.hidden=false}}}}
 home();
-(async function(){try{var c=window.claude;if(!c){bn("Sin base compartida: lo que escriban NO se guarda ni llega a la docente.",1);return}
-var d=await c.use("db");if(!d){bn("Sin base compartida (inicia sesión en Claude y abre el enlace compartido). Lo que escriban NO llega a la docente.",1);return}
+(async function(){try{var d=await getDb();if(!d){bn("Sin conexión con la base de datos: lo que escriban NO llega a la docente. Revisa config.js.",1);return}
 DB=d;bn("Conectado: tu equipo se sincroniza en tiempo real.");var g=S.grupo;if(!g){try{g=+localStorage.getItem("grp")||0}catch(e){}}if(g)join(g)}catch(e){bn("No se pudo conectar con la base compartida.",1)}})();
 </script></body></html>
