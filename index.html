@@ -2,6 +2,36 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Desafío de dados: ¡Resuelve el caso!</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:#eef5f1;color:#1f2937;font-family:ui-sans-serif,system-ui,sans-serif}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.fade{animation:fade .35s ease}
+input,textarea{background-color:#fff;color:#111827;-webkit-text-fill-color:#111827;color-scheme:light}
+</style></head>
+<body><div id="root"></div>
+<script>
+const {useState,useEffect,useMemo,useRef}=React;
+const html=htm.bind(React.createElement);
+const ADMIN="5904";
+async function getDb(){
+ if(window.claude&&window.claude.use){try{const d=await window.claude.use("db");if(d)return d}catch(e){}}
+ const C=window.FIREBASE_CONFIG;
+ if(window.firebase&&C&&C.apiKey&&C.projectId){try{
+  firebase.initializeApp(C);const fs=firebase.firestore();
+  return{collection:n=>({add:o=>fs.collection(n).add(o),onSnapshot:(ok,er)=>fs.collection(n).onSnapshot(ok,er)}),
+   doc:p=>{const r=fs.doc(p);return{update:o=>r.update(o),delete:()=>r.delete()}}};
+ }catch(e){}}
+ return null}
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"");
 <style>
 :root{--bg:#f0f7f6;--card:#fff;--ink:#12302b;--mut:#587570;--g:#1b9a68;--b:#1f7fc4;--o:#f08a24;--soft:#e1f1ee;--line:#cfe3de;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
