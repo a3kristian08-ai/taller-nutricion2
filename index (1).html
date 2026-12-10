@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desafío de dados: ¡Resuelve el caso!</title>
+<style>
+:root{--bg:#f0f7f6;--card:#fff;--ink:#12302b;--mut:#587570;--g:#1b9a68;--b:#1f7fc4;--o:#f08a24;--soft:#e1f1ee;--line:#cfe3de;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1d1f;--card:#132a2c;--ink:#e8f4f3;--mut:#94b3b0;--g:#3ecb94;--b:#58aef0;--o:#ffa957;--soft:#1a3a3b;--line:#254a4a}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.55}
+.w{max-width:960px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,#0f7a57,#1f7fc4);color:#fff;border-radius:24px;padding:30px 24px;text-align:center}
+.hero h1{margin:0 0 6px;font-size:clamp(1.5rem,4.5vw,2.5rem);line-height:1.15}.hero p{margin:0;opacity:.95;font-style:italic}
+h2{color:var(--g);font-size:clamp(1.2rem,3vw,1.7rem);margin:22px 0 10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.gr{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.gb{border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:1.2rem;border-radius:18px;padding:26px 10px;cursor:pointer;transition:.2s}
+.gb:hover{border-color:var(--g);transform:translateY(-3px)}
+.cs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cs button{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:18px;padding:18px;cursor:pointer}
+.cs button:hover{border-color:var(--b)}.cs small{display:block;color:var(--b);font-weight:700}.cs b{font-size:1.3rem}
+.btn{border:0;font:inherit;font-weight:800;cursor:pointer;border-radius:14px;padding:14px 26px;background:linear-gradient(135deg,var(--g),var(--b));color:#fff;font-size:1.05rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.o{background:var(--o);color:#1d1200}.btn.s{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.lk{background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer;margin-top:18px}
+.bn{border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.92rem;background:var(--soft)}.bn.w2{background:#fff1e0;color:#9a4b00;font-weight:600}
+.case{border-left:8px solid var(--b);font-size:1.1rem;line-height:1.7}
+.dice{text-align:center}
+.die{width:150px;height:150px;margin:6px auto 12px;background:#fff;border:4px solid var(--g);border-radius:26px;box-shadow:0 10px 24px rgba(27,154,104,.3);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:18px;gap:4px}
+.die.r{animation:sh .8s}@keyframes sh{0%,100%{transform:rotate(0)}25%{transform:rotate(-20deg) scale(1.1)}50%{transform:rotate(18deg)}75%{transform:rotate(-10deg)}}
+.pip{border-radius:50%;margin:auto;width:100%;height:100%;max-width:30px;max-height:30px}.pip.on{background:linear-gradient(135deg,#0f7a57,#1f7fc4)}
+.bar{height:12px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--b));transition:.5s}
+.al{background:#fff1e0;color:#9a4b00;font-weight:700;border-radius:14px;padding:14px;margin-top:12px}
+.ch{border-left:8px solid var(--o);margin-top:16px;animation:in .4s}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.nb{display:inline-block;background:var(--o);color:#1d1200;font-weight:800;border-radius:10px;padding:2px 12px}
+.ch h3{margin:6px 0}textarea,input,.gi{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:var(--bg);color:var(--ink)}
+textarea{min-height:140px;margin-top:10px;resize:vertical}textarea:focus,input:focus{outline:none;border-color:var(--b)}
+.dn{background:linear-gradient(135deg,#0f7a57,#1f7fc4);color:#fff;border-radius:20px;padding:24px;margin-top:18px}.dn h2{color:#fff;margin:0}
+.pg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.pc{cursor:pointer;border:2px solid var(--line)}.pc:hover{border-color:var(--b)}
+.st{display:inline-block;border-radius:99px;padding:2px 12px;font-size:.8rem;font-weight:800}.st.ok{background:var(--g);color:#fff}.st.pr{background:var(--o);color:#1d1200}.st.no{background:var(--soft);color:var(--mut)}
+.an{background:var(--soft);border-radius:12px;padding:12px;white-space:pre-wrap;margin:6px 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.cl{text-align:center;padding:36px 22px}.cl .em{font-size:2.4rem;letter-spacing:8px;animation:bn 1.6s infinite}@keyframes bn{50%{transform:translateY(-8px)}}.cl .ph{font-size:1.25rem;line-height:1.7;margin:16px auto;max-width:700px}.cl .tg{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 16px;margin:4px;font-weight:700}
+.nv{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.q{font-size:1.15rem;font-style:italic;border-left:6px solid var(--o);padding:10px 16px;background:var(--soft);border-radius:12px;margin:10px 0}
+</style></head><body><div class="w"><div class="hero"><h1>DESAFÍO DE DADOS: ¡RESUELVE EL CASO!</h1><p>Analiza, decide y plantea soluciones desde el asesoramiento nutricional.</p></div><div id="bn" class="bn" style="margin-top:14px">Conectando con la base de datos compartida…</div><div id="app"></div></div>
+<script>
+var CASES=[
+["Mariana","Mariana tiene 38 años, pesa 96 kg y mide 1.65 m. Trabaja como asistente administrativa y pasa la mayor parte del día sentada. Generalmente omite el almuerzo debido a sus responsabilidades laborales. Cuando tiene tiempo, compra comida preparada y consume bebidas azucaradas con frecuencia. Al llegar a casa suele tener mucha hambre y termina comiendo grandes cantidades durante la noche. Ha intentado seguir diferentes dietas para bajar de peso, pero suele abandonarlas porque considera que no tiene suficiente tiempo para organizar sus comidas. Durante la consulta expresa: «Yo quiero bajar de peso, pero entre el trabajo y las responsabilidades de mi casa no tengo tiempo para cuidarme».",
+["Identificar el principal obstáculo","x"]],
+["Carlos","Carlos tiene 42 años, pesa 105 kg y mide 1.72 m. Trabaja como conductor de transporte público, por lo que permanece sentado durante gran parte del día y tiene horarios laborales variables. Su alimentación suele ser desorganizada. En ocasiones pasa muchas horas sin comer y, cuando tiene oportunidad, consume alimentos fritos, empanadas, hamburguesas y bebidas azucaradas. Además, suele comprar golosinas y productos de panadería durante sus jornadas laborales. Carlos comenta que cuando está estresado o preocupado por problemas familiares siente la necesidad de comer, incluso cuando no tiene hambre física. Ha intentado bajar de peso varias veces, pero abandona sus intentos cuando no observa resultados rápidos. Durante la consulta expresa: «Cuando estoy estresado, lo único que me ayuda a sentirme mejor es comer algo. Sé que no debería hacerlo, pero no puedo evitarlo»."],
+["Andrea","Andrea tiene 29 años, pesa 88 kg y mide 1.60 m. Trabaja desde casa como diseñadora gráfica, por lo que permanece sentada aproximadamente ocho horas al día. Durante sus jornadas laborales suele consumir snacks, galletas, chocolates y bebidas endulzadas mientras trabaja frente a la computadora. Generalmente desayuna tarde, almuerza frente al escritorio y cena mientras utiliza su teléfono celular. Andrea no realiza actividad física de manera regular. Comenta que al terminar su jornada laboral se siente cansada y prefiere descansar viendo televisión o utilizando las redes sociales. Ha intentado inscribirse en gimnasios, pero abandona después de algunas semanas porque considera que necesita dedicar demasiado tiempo al ejercicio para obtener resultados. Durante la consulta expresa: «Sé que debería hacer ejercicio y comer mejor, pero paso todo el día trabajando y cuando termino lo único que quiero es descansar»."],
+["Rosa","Rosa tiene 51 años, pesa 92 kg y mide 1.58 m. Es ama de casa y vive con su esposo y sus tres hijos. Ella es la encargada de preparar los alimentos para toda la familia. Generalmente cocina grandes cantidades de arroz, pastas, carnes fritas y alimentos preparados con abundante aceite. En su hogar es habitual consumir refrescos azucarados durante las comidas. Rosa comenta que le gustaría mejorar su alimentación, pero siente que debe cocinar lo que les gusta a los demás integrantes de la familia. Además, suele terminar los alimentos que sobran para evitar desperdiciarlos. Ha intentado preparar comidas diferentes para ella, pero considera que implica demasiado trabajo y que su familia no apoya sus cambios. Durante la consulta expresa: «Yo quisiera comer más saludable, pero en mi casa nadie quiere cambiar su alimentación. No puedo preparar una comida diferente para cada uno»."],
+["Javier","Javier tiene 35 años, pesa 112 kg y mide 1.78 m. Trabaja como vendedor y pasa gran parte del día fuera de casa visitando clientes. En los últimos tres años ha intentado bajar de peso mediante diferentes dietas que encuentra en redes sociales. Ha realizado periodos de ayuno prolongado, eliminado grupos completos de alimentos y comprado productos que prometen una pérdida rápida de peso. Cuando sigue estas dietas suele perder algunos kilogramos inicialmente, pero después recupera el peso perdido y vuelve a sus hábitos anteriores. Javier consume frecuentemente comida rápida debido a sus desplazamientos laborales y suele beber poca agua durante el día. Reconoce que tiene dificultades para mantener cambios alimentarios durante periodos prolongados. Durante la consulta expresa: «Quiero bajar 15 kilos en un mes. Ya he probado muchas dietas y siento que si no veo resultados rápidos significa que no están funcionando»."]];
+CASES[0].pop();
+var NM=["Identifica la barrera principal","Descubre los factores involucrados","Desmonta una creencia","Diseña una intervención","Construye una meta SMART","Selecciona una herramienta"];
+var IN=[
+["Reconocer cuál es el principal obstáculo que dificulta que Mariana mejore sus hábitos alimentarios.","Identificar factores alimentarios, sociales y del estilo de vida que influyen en su situación.","Identificar una creencia o percepción de Mariana que podría abordarse durante la consulta nutricional.","Proponer una recomendación nutricional inicial que sea realista y se adapte a su rutina.","Formular una meta específica, medible, alcanzable, relevante y delimitada en el tiempo.","Elegir una herramienta de asesoramiento nutricional y explicar cómo la utilizarían con Mariana."],
+["Reconocer cómo el estrés y las emociones influyen en sus hábitos alimentarios.","Identificar factores laborales, emocionales y alimentarios que afectan su situación.","Identificar una creencia relacionada con el uso de la comida como respuesta al estrés.","Proponer una estrategia para mejorar su alimentación durante las jornadas laborales.","Formular una meta que le permita mejorar sus hábitos sin recurrir a dietas restrictivas.","Elegir una herramienta de asesoramiento para identificar situaciones que desencadenan el hambre emocional."],
+["Reconocer cómo el sedentarismo y la falta de organización afectan sus hábitos.","Identificar factores laborales, ambientales y conductuales relacionados con su situación.","Identificar una creencia relacionada con la necesidad de realizar ejercicio intenso o prolongado para mejorar su salud.","Proponer cambios progresivos en su alimentación y actividad física.","Formular una meta relacionada con la reducción del tiempo sedentario y la incorporación de movimiento.","Elegir una herramienta que permita registrar sus hábitos alimentarios y niveles de actividad física."],
+["Reconocer cómo la dinámica familiar dificulta la modificación de sus hábitos.","Identificar factores familiares, culturales, económicos y alimentarios.","Identificar la creencia de que comer saludable significa preparar alimentos diferentes para cada integrante.","Proponer cambios en la preparación de alimentos que puedan beneficiar a toda la familia.","Formular una meta relacionada con la preparación de comidas más saludables en el hogar.","Elegir una herramienta que permita planificar menús y organizar las compras familiares."],
+["Reconocer cómo las expectativas poco realistas dificultan la adherencia al tratamiento nutricional.","Identificar factores laborales, conductuales y relacionados con la información nutricional que consume.","Identificar la creencia de que perder peso rápidamente es la única señal de éxito.","Proponer una estrategia de alimentación sostenible y adaptada a sus desplazamientos laborales.","Formular una meta enfocada en cambios de hábitos y no exclusivamente en la pérdida de peso.","Elegir una herramienta para evaluar su progreso y fortalecer la adherencia a largo plazo."]];
+var $=function(i){return document.getElementById(i)},DB=null,U=null,S={uid:null,grupo:0,caso:-1,items:[],a2:null},app=$("app"),tmr=null,subs=[],unsub=null;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function bn(m,w){var b=$("bn");b.textContent=m;b.className="bn"+(w?" w2":"")}
+function done(){return S.items.length==3&&S.items.every(function(i){return i.r&&i.r.trim()})}
+function save(now){if(!DB||!S.uid){return}clearTimeout(tmr);var f=function(){DB.doc("submissions/"+S.uid).set({grupo:S.grupo,caso:S.caso,items:S.items,estado:done()?"COMPLETADO":"EN PROGRESO",equipo:S.team||null,a2:S.a2||null,estado2:S.a2&&S.a2.fin.d?"COMPLETADO":S.a2&&S.a2.ok?"EN PROGRESO":"PENDIENTE",updated:Date.now()}).then(function(){bn("✓ Respuestas guardadas y enviadas a la docente.")},function(){bn("No se pudo guardar (¿tienes permiso de Colaborador en este enlace?). Copia tus respuestas aparte.",1)})};now?f():tmr=setTimeout(f,700)}
+function home(){app.innerHTML="";var c=el("div","c");c.appendChild(el("h2","","Selecciona tu grupo"));var g=el("div","gr");
+for(var i=1;i<=5;i++)(function(i){var b=el("button","gb","Grupo "+i);b.onclick=function(){if(S.grupo!=i)S.team=null;S.grupo=i;team()};if(S.caso>=0&&i!=S.grupo)b.disabled=true;g.appendChild(b)})(i);
+c.appendChild(g);var l=el("button","lk","Acceso docente");l.onclick=gate;c.appendChild(l);app.appendChild(c);if(S.grupo)app.appendChild(nav(null,function(){S.team&&S.team.n&&S.team.n.trim()?pick():team()},1))}
+function pick(){app.innerHTML="";app.appendChild(el("h2","",idl()+" · Elige tu caso clínico"));var g=el("div","cs");
+CASES.forEach(function(k,i){var b=el("button");b.appendChild(el("small","","CASO "+(i+1)));b.appendChild(el("b","",k[0]));b.onclick=function(){if(S.caso>=0&&S.caso!=i)return;if(S.caso<0){S.caso=i;S.items=[];save(1)}work()};if(S.caso>=0&&S.caso!=i)b.style.opacity=.4;g.appendChild(b)});app.appendChild(g);
+if(S.caso>=0)app.appendChild(el("p","bn","Tu caso ya fue asignado y se conserva."));app.appendChild(nav(home,S.caso>=0?work:null,S.caso>=0))}
+function pips(n){var m={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n],h="";for(var i=0;i<9;i++)h+='<div class="pip'+(m.indexOf(i)>-1?" on":"")+'"></div>';$("die").innerHTML=h}
+function card(it,k){var d=el("div","c ch");d.appendChild(el("span","nb","N.º "+it.n));d.appendChild(el("h3","",NM[it.n-1].toUpperCase()));d.appendChild(el("div","",IN[S.caso][it.n-1]));
+var t=el("textarea");t.placeholder="Escribe aquí la respuesta de tu equipo...";t.value=it.r||"";t.oninput=function(){S.items[k].r=t.value;S.items[k].ts=new Date().toISOString();save();chk()};d.appendChild(t);return d}
+function chk(){refreshNav();var f=$("fin");if(!f)return;if(done()&&!f.firstChild){var h=el("div","dn");h.appendChild(el("h2","","🎉 ¡MISIÓN COMPLETADA!"));h.appendChild(el("p","","«Has resuelto los tres desafíos. Revisen su propuesta y asegúrense de que cada respuesta esté justificada y adaptada a las necesidades del paciente»."));
+var b=el("button","btn o","CONTINUAR AL SIGUIENTE DESAFÍO");b.onclick=function(){save(1);gate2()};var m=el("p");h.appendChild(b);h.appendChild(m);f.appendChild(h);save(1)}else if(!done())f.innerHTML=""}
+function prog(){var n=S.items.length;$("cnt").textContent="Desafíos completados: "+n+"/3";$("bar").style.width=n/3*100+"%";$("roll").disabled=n>=3}
+function work(){app.innerHTML="";var top=el("div","row");top.appendChild(el("b","",idl()+" · Caso "+(S.caso+1)+". "+CASES[S.caso][0]));app.appendChild(top);
+var cs=el("div","c case",CASES[S.caso][1]);app.appendChild(el("h2","","CASO CLÍNICO: "+CASES[S.caso][0].toUpperCase()));app.appendChild(cs);
+var box=el("div");app.appendChild(box);
+function dice(){box.innerHTML='<h2>¡LANZA EL DADO Y DESCUBRE TU DESAFÍO!</h2><div class="c dice"><div class="die" id="die"></div><button class="btn" id="roll">LANZAR DADO</button><p style="margin:12px 0 0"><b id="cnt"></b></p><div class="bar"><i id="bar"></i></div><div style="color:var(--mut)">Realiza tres lanzamientos y resuelve los desafíos que te correspondan.</div><div id="msg"></div></div><div id="cards"></div><div id="fin"></div>';
+pips(1);S.items.forEach(function(it,k){$("cards").appendChild(card(it,k))});prog();chk();var busy=0;
+$("roll").onclick=function(){if(busy||S.items.length>=3)return;busy=1;var d=$("die");d.classList.remove("r");void d.offsetWidth;d.classList.add("r");$("msg").innerHTML="";var j=0,t=setInterval(function(){pips(1+Math.floor(Math.random()*6));if(++j>9){clearInterval(t);var n=1+Math.floor(Math.random()*6);pips(n);busy=0;
+if(S.items.some(function(i){return i.n==n})){var a=el("div","al","¡Ese desafío ya te salió! Lanza nuevamente para descubrir otro");$("msg").appendChild(a)}
+else{S.items.push({n:n,r:"",ts:new Date().toISOString()});var c=card(S.items[S.items.length-1],S.items.length-1);$("cards").appendChild(c);prog();save(1);setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"center"})},150)}}},80)}}
+if(S.items.length)dice();else{var b=el("button","btn","¡Listo! Ir al dado →");b.style.marginTop="14px";b.onclick=dice;box.appendChild(b)}app.appendChild(nav(pick,null,0))}
+function CN(c){return c>=0?CASES[c][0]:"(sin caso)"}
+function idl(){return(S.team&&S.team.n&&S.team.n.trim()?S.team.n.trim().toUpperCase():"EQUIPO")+" – GRUPO "+S.grupo}
+var FR=["«¡Lo lograron! Demostraron que organizar una alimentación saludable no necesita días de 48 horas, sino estrategias que se adapten a la vida real. ¡Son expertos en transformar el “no tengo tiempo” en pequeñas oportunidades de cambio!».",
+"«¡Misión cumplida! Recuerden que no todo se resuelve con fuerza de voluntad: también hay que escuchar las emociones. ¡Hoy demostraron que detrás de cada hábito hay una historia que merece ser comprendida!».",
+"«¡Lo consiguieron! Aprendieron que no hace falta vivir en el gimnasio para comenzar a moverse. ¡Una pausa activa, una buena estrategia y muchas ganas también cuentan!».",
+"«¡Excelente trabajo! Demostraron que una alimentación saludable también puede comenzar en la cocina familiar. ¡Porque los grandes cambios no siempre necesitan cinco menús diferentes!».",
+"«¡Lo lograron! Hoy demostraron que el éxito no está en correr para bajar de peso, sino en construir hábitos que puedan acompañarnos durante mucho tiempo. ¡Adiós a las dietas milagrosas y bienvenida la constancia!»."];
+function team(){var t=S.team||(S.team={n:"",m:[""]});if(!t.m||!t.m.length)t.m=[""];app.innerHTML="";var c=el("div","c");c.appendChild(el("h2","","Grupo "+S.grupo+" · Personalicen su equipo"));
+var hd=el("div","q",idl());c.appendChild(hd);var n=el("input");n.placeholder="¡Pónganle un nombre a su equipo!";n.value=t.n;n.oninput=function(){t.n=n.value;hd.textContent=idl();save();refreshNav()};c.appendChild(n);
+c.appendChild(el("h3","","Integrantes del equipo"));var box=el("div");c.appendChild(box);
+function dr(){box.innerHTML="";t.m.forEach(function(x,i){var r=el("div","row"),p=el("input");p.style.flex="1";p.placeholder="Nombre del integrante "+(i+1);p.value=x;p.oninput=function(){t.m[i]=p.value;save()};r.appendChild(p);
+var d=el("button","btn s","✕");d.title="Quitar";d.onclick=function(){t.m.splice(i,1);if(!t.m.length)t.m.push("");save(1);dr()};r.appendChild(d);box.appendChild(r)})}
+dr();var ad=el("button","btn s","+ Agregar integrante");ad.onclick=function(){t.m.push("");dr()};c.appendChild(ad);c.appendChild(el("p","bn","Los datos se guardan automáticamente."));app.appendChild(c);
+app.appendChild(nav(home,function(){save(1);pick()},function(){return !!t.n.trim()}))}
+function cierre(){var a=a2();if(!a.fin.d){fin();return}app.innerHTML="";var d=el("div","dn cl");d.appendChild(el("div","em","🥗🍎🥑🥕🍊🥦"));
+d.appendChild(el("h2","","¡FELICIDADES, "+((S.team&&S.team.n&&S.team.n.trim())?S.team.n.trim().toUpperCase():"EQUIPO")+"!"));d.appendChild(el("div","ph",FR[S.caso]));
+["Grupo "+S.grupo,"Caso "+(S.caso+1)+". "+CASES[S.caso][0]].forEach(function(x){d.appendChild(el("span","tg",x))});
+d.appendChild(el("p","","🎉 Han completado la Actividad 1 y la Misión 5A. ¡Gracias por su participación!"));app.appendChild(d);app.appendChild(nav(fin,null,0))}
+var KW=["ESCUCHA","CONFIANZA","CAMBIO","AVANCE","BIENESTAR"];
+var STG=["A1. ASSESS – AVERIGUAR","A2. ADVISE – ACONSEJAR","A3. AGREE – ACORDAR","A4. ASSIST – AYUDAR","A5. ARRANGE – ACORDAR SEGUIMIENTO"];
+var T2=[
+[["«He estado intentando mejorar mi alimentación, pero cuando llego del trabajo tengo mucha hambre. Durante el día casi no como y termino comiendo bastante en la noche».","Formular preguntas que permitan conocer mejor sus hábitos, horarios, alimentación, emociones, dificultades y disposición al cambio."],
+["«Yo creo que para bajar de peso tengo que dejar el arroz, el pan y todas las comidas que me gustan. Eso es lo que siempre me han dicho».","Brindar una recomendación individualizada, clara y sin imponer restricciones innecesarias. Deben explicar cómo orientarían a Mariana frente a esa creencia."],
+["«Me gustaría comenzar a cambiar, pero no quiero hacer una dieta demasiado estricta porque sé que no voy a poder mantenerla».","Negociar con Mariana una meta SMART que sea realista, medible y que ella esté dispuesta a cumplir."],
+["«El problema es que salgo tarde del trabajo, no tengo mucho tiempo para cocinar y en mi casa cada persona quiere comer algo diferente».","Proponer dos estrategias prácticas para ayudarla a superar esas dificultades y cumplir la meta acordada."],
+["«Está bien, voy a intentarlo, pero me preocupa que dentro de unos días vuelva a abandonar todo como me ha pasado antes».","Establecer cómo y cuándo realizarían el seguimiento, qué aspectos evaluarían y qué harían si Mariana no logra cumplir la meta."]],
+[["«Hay días en los que no tengo tiempo para comer y, cuando estoy preocupado, termino comprando cualquier cosa para comer en el camino».","Formular preguntas para conocer sus horarios de alimentación, situaciones de estrés, señales de hambre y saciedad y alimentos que consume durante su jornada laboral."],
+["«Yo pienso que si tengo fuerza de voluntad debería poder dejar de comer cuando estoy preocupado. El problema es que no tengo suficiente disciplina».","Explicar la diferencia entre hambre física y hambre emocional, evitando culpabilizar al paciente y ofreciendo recomendaciones prácticas."],
+["«Quiero dejar de comprar comida rápida todos los días, pero tampoco puedo llevar una alimentación demasiado complicada».","Establecer una meta SMART relacionada con la planificación de alimentos y la selección de opciones más saludables durante su trabajo."],
+["«Cuando estoy preocupado, no pienso en preparar algo saludable. Simplemente compro lo primero que encuentro».","Proponer dos estrategias para anticiparse a estas situaciones y desarrollar alternativas para manejar el estrés sin utilizar exclusivamente la comida."],
+["«Esta semana logré llevar comida dos días, pero los otros días volví a comprar comida rápida».","Establecer un seguimiento que permita reconocer avances, identificar dificultades y ajustar las estrategias sin considerar que el paciente ha fracasado."]],
+[["«Paso casi todo el día frente a la computadora. A veces ni siquiera me doy cuenta de cuánto tiempo llevo sentada y suelo comer mientras trabajo».","Formular preguntas para conocer sus horarios, consumo de alimentos, actividad física, tiempo sedentario y organización de su entorno laboral."],
+["«Yo creo que para bajar de peso tengo que ir al gimnasio todos los días y hacer ejercicios muy fuertes. Si no puedo hacer eso, siento que no vale la pena intentarlo».","Brindar recomendaciones individualizadas y explicar la importancia de comenzar con cambios progresivos, incorporando movimiento a su rutina diaria."],
+["«Me gustaría moverme más, pero no quiero comprometerme con algo que después no pueda cumplir por mi trabajo».","Establecer una meta SMART relacionada con pausas activas, caminatas o actividad física adaptada a sus posibilidades."],
+["«Cuando estoy concentrada trabajando, se me olvida levantarme y termino comiendo cualquier snack que tengo cerca».","Proponer dos estrategias para organizar su entorno laboral, mejorar la selección de snacks y reducir los periodos prolongados de sedentarismo."],
+["«Esta semana hice algunas pausas activas, pero hubo días en los que tuve demasiado trabajo y no pude realizarlas».","Establecer un plan de seguimiento que permita evaluar sus avances y adaptar las metas a los días de mayor carga laboral."]],
+[["«Yo soy quien prepara la comida en casa. Casi siempre cocino lo que le gusta a mi esposo y a mis hijos, y termino comiendo lo mismo que ellos».","Formular preguntas para conocer las preferencias familiares, los métodos de cocción, la distribución de responsabilidades, el presupuesto y los hábitos alimentarios del hogar."],
+["«Para comer saludable tendría que preparar una comida especial para mí y otra para mi familia. Eso me quitaría demasiado tiempo».","Explicar cómo adaptar las preparaciones habituales mediante cambios sencillos en las porciones, métodos de cocción y selección de alimentos, sin necesidad de elaborar menús completamente separados."],
+["«Me gustaría comenzar a cocinar con menos aceite y agregar más vegetales, pero quiero que mi familia también pueda comer lo mismo».","Negociar una meta SMART que incluya cambios concretos en la preparación de los alimentos familiares."],
+["«A veces mis hijos no quieren comer los vegetales y termino preparando otras cosas para ellos. Además, me da lástima botar la comida que sobra».","Proponer dos estrategias para incorporar vegetales de manera gradual y organizar las porciones y el aprovechamiento adecuado de las sobras."],
+["«Esta semana preparé algunas comidas con menos aceite, pero mi familia sigue pidiendo las mismas preparaciones de siempre».","Establecer cómo evaluarían los cambios realizados y qué alternativas utilizarían para mantener la motivación de Rosa sin generar conflictos familiares."]],
+[["«He probado muchas dietas que encuentro en internet. Algunas me funcionan al principio, pero después termino recuperando el peso que había perdido».","Formular preguntas para conocer sus antecedentes de dietas, expectativas, experiencias previas, alimentación habitual, motivación y disposición al cambio."],
+["«Si no bajo varios kilos en las primeras semanas, siento que estoy perdiendo el tiempo. Creo que necesito una dieta más estricta».","Orientar a Javier sobre la importancia de los cambios sostenibles, explicar que el progreso no depende únicamente del peso y evitar recomendar restricciones extremas."],
+["«Estoy dispuesto a cambiar algunas cosas, pero quiero notar avances y no sentir que estoy siguiendo otra dieta que voy a abandonar».","Establecer una meta SMART centrada en mejorar su alimentación durante las jornadas laborales y adoptar hábitos que pueda mantener."],
+["«Paso casi todo el día visitando clientes. Muchas veces no sé dónde voy a almorzar y termino comprando comida rápida».","Proponer dos estrategias prácticas para organizar sus comidas, seleccionar alternativas adecuadas fuera de casa y prevenir el abandono de sus objetivos."],
+["«Llevo dos semanas intentando cambiar mis hábitos. No he perdido tantos kilos como esperaba y estoy pensando en dejarlo».","Establecer un seguimiento para evaluar cambios en los hábitos, reconocer logros, revisar expectativas y ajustar las estrategias de intervención."]]];
+var QF=["«Si Mariana no logra cumplir las metas que acordó durante la consulta, ¿significa que ella fracasó en su proceso de cambio o que nosotros, como nutricionistas, debemos revisar y adaptar nuestras estrategias de asesoramiento?»",
+"«Si un paciente utiliza la comida para manejar sus emociones, ¿es suficiente con recomendarle una alimentación saludable o debemos abordar también los factores emocionales que influyen en su conducta?»",
+"«¿Cómo podemos ayudar a una persona sedentaria a incorporar actividad física sin imponerle metas que no se ajustan a su realidad laboral?»",
+"«¿Hasta qué punto el entorno familiar puede influir en el éxito de una intervención nutricional y cómo podemos involucrarlo sin imponer cambios?»",
+"«¿Por qué una pérdida de peso rápida no necesariamente representa un tratamiento exitoso y cómo podemos ayudar al paciente a valorar otros indicadores de progreso?»"];
+var curNav=null,curOk=null;
+function refreshNav(){if(curNav&&curOk)curNav.disabled=!curOk()}
+function nav(back,next,ok){var d=el("div","nv"),b=el("button","btn s","← REGRESAR");if(back)b.onclick=back;else b.style.visibility="hidden";d.appendChild(b);
+var n=el("button","btn","SIGUIENTE →");if(next)n.onclick=next;else n.style.visibility="hidden";curOk=typeof ok=="function"?ok:function(){return !!ok};n.disabled=!curOk();curNav=n;if(next)d.appendChild(n);return d}
+function a2(){if(!S.a2)S.a2={ok:0,st:[0,1,2,3,4].map(function(){return{r:"",d:0,ts:""}}),fin:{r:"",d:0,ts:""}};return S.a2}
+function gate2(){var a=a2();if(!done()){work();return}if(a.ok){mis();return}app.innerHTML="";var c=el("div","c");c.appendChild(el("h2","","ACTIVIDAD 2. MISIÓN 5A: ¡LA CONSULTA EVOLUCIONA!"));c.appendChild(el("p","","Ingresa la palabra clave que te proporcionará la docente."));
+var i=el("input");i.placeholder="Palabra clave";c.appendChild(i);var m=el("p","al");m.style.display="none";var b=el("button","btn","Ingresar");b.style.marginTop="10px";
+var go=function(){if(i.value.trim().toUpperCase()===KW[S.grupo-1]){a.ok=1;save(1);mis()}else{m.style.display="block";m.textContent="Código incorrecto. Verifica la palabra proporcionada por la docente e inténtalo nuevamente."}};
+b.onclick=go;i.onkeydown=function(e){if(e.key=="Enter")go()};c.appendChild(b);c.appendChild(m);app.appendChild(c);app.appendChild(nav(work,null,0))}
+function cur(){var a=a2();for(var i=0;i<5;i++)if(!a.st[i].d)return i;return 5}
+function mis(){var a=a2();app.innerHTML="";app.appendChild(el("h2","","ACTIVIDAD 2. MISIÓN 5A: ¡LA CONSULTA EVOLUCIONA!"));app.appendChild(el("p","",idl()+" · Caso "+(S.caso+1)+". "+CASES[S.caso][0]));var g=el("div","pg");
+STG.forEach(function(nm,i){var un=i==0||a.st[i-1].d,c=el("div","c pc");c.appendChild(el("b","",nm));c.appendChild(el("div","",a.st[i].d?"✅ Completada":un?"▶ Disponible":"🔒 Bloqueada"));if(!un){c.style.opacity=.5;c.style.cursor="not-allowed"}else c.onclick=function(){stage(i)};g.appendChild(c)});
+if(a.st[4].d){var f=el("div","c pc");f.appendChild(el("b","","REFLEXIÓN FINAL"));f.appendChild(el("div","",a.fin.d?"✅ Entregada":"▶ Disponible"));f.onclick=fin;g.appendChild(f)}
+app.appendChild(g);app.appendChild(nav(function(){work()},function(){var k=cur();k<5?stage(k):fin()},1))}
+function stage(i){var a=a2();if(i>0&&!a.st[i-1].d){mis();return}var s=a.st[i],t2=T2[S.caso][i];app.innerHTML="";
+app.appendChild(el("p","bn","Misión 5A · "+idl()+" · "+CASES[S.caso][0]+" · Etapa "+(i+1)+" de 5"));app.appendChild(el("h2","",STG[i]));
+var c=el("div","c ch");c.appendChild(el("b","","La docente revela:"));c.appendChild(el("div","q",t2[0]));c.appendChild(el("b","","Reto del equipo:"));c.appendChild(el("div","",t2[1]));
+var t=el("textarea");t.placeholder="Escribe aquí la respuesta de tu equipo...";t.value=s.r;t.readOnly=!!s.d;t.oninput=function(){s.r=t.value;save()};c.appendChild(t);
+var m=el("p");if(s.d){m.textContent="✅ Etapa entregada. Puedes consultar tu respuesta."}else{var b=el("button","btn o","LISTO / ENTREGAR RESPUESTA");b.style.marginTop="10px";
+b.onclick=function(){if(!t.value.trim()){m.className="al";m.textContent="Escribe tu respuesta antes de entregarla.";return}s.r=t.value;s.d=1;s.ts=new Date().toISOString();t.readOnly=true;b.remove();save(1);m.className="ok";m.textContent=i<4?"✅ Respuesta entregada. Se desbloqueó la etapa "+STG[i+1].slice(0,2)+". Presiona SIGUIENTE.":"✅ Respuesta entregada. Se reveló la reflexión final. Presiona SIGUIENTE.";refreshNav()};c.appendChild(b)}
+c.appendChild(m);app.appendChild(c);var l=el("button","lk","Ver tarjetas de la misión");l.onclick=mis;app.appendChild(l);
+app.appendChild(nav(i==0?mis:function(){stage(i-1)},i<4?function(){stage(i+1)}:fin,function(){return !!s.d}))}
+function fin(){var a=a2();if(!a.st[4].d){mis();return}app.innerHTML="";app.appendChild(el("h2","","¡MISIÓN COMPLETADA! REFLEXIONEMOS SOBRE EL ASESORAMIENTO NUTRICIONAL"));
+var c=el("div","c ch");c.appendChild(el("div","q",QF[S.caso]));var t=el("textarea");t.placeholder="Escribe aquí la reflexión de tu equipo...";t.value=a.fin.r;t.readOnly=!!a.fin.d;t.oninput=function(){a.fin.r=t.value;save()};c.appendChild(t);
+var m=el("p");function ok(){m.className="ok";m.textContent="🎉 ¡Felicitaciones! Han finalizado la Misión 5A. Reflexión entregada el "+new Date(a.fin.ts).toLocaleString()+"."}
+if(a.fin.d)ok();else{var b=el("button","btn o","ENTREGAR REFLEXIÓN FINAL");b.style.marginTop="10px";b.onclick=function(){if(!t.value.trim()){m.className="al";m.textContent="Escribe la reflexión antes de entregarla.";return}a.fin.r=t.value;a.fin.d=1;a.fin.ts=new Date().toISOString();t.readOnly=true;b.remove();save(1);ok();setTimeout(cierre,900)};c.appendChild(b)}
+c.appendChild(m);app.appendChild(c);app.appendChild(nav(function(){stage(4)},cierre,function(){return !!a.fin.d}))}
+function resetUI(box,which,label){var b=el("button","btn s",label);box.appendChild(b);
+b.onclick=function(){b.hidden=true;var g0=which();var w=el("div","al","⚠ Se borrarán de forma permanente el nombre del equipo, el caso y todas las respuestas "+(g0?"del Grupo "+g0:"de los 5 grupos")+". ");
+var y=el("button","btn o","Sí, borrar"),n=el("button","btn s","Cancelar");w.appendChild(document.createElement("br"));y.style.margin="8px 8px 0 0";n.style.marginTop="8px";w.appendChild(y);w.appendChild(n);box.appendChild(w);
+n.onclick=function(){w.remove();b.hidden=false};
+y.onclick=async function(){y.disabled=true;clearTimeout(tmr);try{var ds=subs.filter(function(s){return !g0||s.grupo==g0});
+for(var i=0;i<ds.length;i++){await DB.doc("submissions/"+ds[i]._id).delete();if(ds[i]._id==S.uid)S={uid:S.uid,grupo:0,caso:-1,items:[],a2:null,team:null}}
+for(var k=g0||1;k<=(g0||5);k++){await DB.doc("feedback/g"+k).delete().catch(function(){})}
+w.textContent="✓ Reiniciado. Los equipos deben recargar la página para empezar de cero.";b.hidden=false}catch(e){w.textContent="No se pudo reiniciar: "+((e&&e.message)||"error");b.hidden=false}}}}
+function gate(){app.innerHTML="";var c=el("div","c");c.appendChild(el("h2","","Acceso docente"));var i=el("input");i.type="password";i.placeholder="Código de ingreso";c.appendChild(i);var m=el("p");var b=el("button","btn","Ingresar");b.style.marginTop="10px";
+b.onclick=function(){if(i.value==="5904")panel();else m.textContent="Código incorrecto."};c.appendChild(b);c.appendChild(m);var v=el("button","lk","← Volver");v.onclick=home;c.appendChild(v);app.appendChild(c)}
+function latest(g){var l=subs.filter(function(s){return s.grupo==g}).sort(function(a,b){return b.updated-a.updated});return l[0]||null}
+function badge(s){return el("span","st "+(!s?"no":s.estado=="COMPLETADO"?"ok":"pr"),!s?"Sin iniciar":s.estado=="COMPLETADO"?"Completado":"En progreso")}
+function panel(){if(!DB){app.innerHTML="";app.appendChild(el("div","c","La base compartida no está disponible. Abre este enlace con tu cuenta de Claude (propietaria o editora) para ver las respuestas."));return}
+app.innerHTML="";app.appendChild(el("h2","","Panel docente · Avance de los 5 grupos"));var bar=el("div","row"),
+sm=el("button","btn s","⬇ Descargar resumen"),ex=el("button","btn s","Salir");bar.appendChild(sm);bar.appendChild(ex);app.appendChild(bar);var rb=el("div");app.appendChild(rb);resetUI(rb,function(){return 0},"Reiniciar TODOS los grupos");var g=el("div","pg");app.appendChild(g);var det=el("div");app.appendChild(det);
+ex.onclick=function(){if(unsub)unsub();home()};
+sm.onclick=async function(){var t="RESUMEN · DESAFÍO DE DADOS\n";for(var i=1;i<=5;i++){var s=latest(i);t+="\n=== GRUPO "+i+" ===\n";if(!s){t+="Sin iniciar\n";continue}t+="Equipo: "+((s.equipo&&s.equipo.n)||"(sin nombre)")+" · Integrantes: "+((s.equipo&&s.equipo.m||[]).filter(Boolean).join(", "))+" · Caso: "+CN(s.caso)+" · Estado: "+s.estado+"\n";s.items.forEach(function(it){t+="\nN.º "+it.n+". "+NM[it.n-1]+"\n"+IN[s.caso][it.n-1]+"\nRespuesta: "+(it.r||"(sin respuesta)")+"\n"});if(s.a2&&s.a2.ok){var NL=String.fromCharCode(10);t+=NL+"-- MISIÓN 5A ("+s.estado2+") --"+NL;s.a2.st.forEach(function(x,i){t+=NL+STG[i]+" ["+(x.d?"completada":"pendiente")+"]"+NL+"Situación: "+T2[s.caso][i][0]+NL+"Respuesta: "+(x.r||"(sin respuesta)")+NL});t+=NL+"Reflexión final ["+(s.a2.fin.d?"entregada":"pendiente")+"]: "+QF[s.caso]+NL+"Respuesta: "+(s.a2.fin.r||"(sin respuesta)")+NL}}
+try{var d=await window.claude.use("downloads");await d.save({filename:"resumen-grupos.txt",data:t})}catch(e){bn("No se pudo descargar el resumen.",1)}};
+var sel=0,fb={};function draw(){g.innerHTML="";for(var i=1;i<=5;i++)(function(i){var s=latest(i),c=el("div","c pc");c.appendChild(el("b","","Grupo "+i+(s&&s.equipo&&s.equipo.n?" · "+s.equipo.n:"")));c.appendChild(document.createTextNode(" "));c.appendChild(badge(s));
+c.appendChild(el("div","",s?"Caso: "+CN(s.caso)+" · "+s.items.length+"/3 desafíos":"Aún no ha ingresado"));if(s)c.appendChild(el("div","",s.items.map(function(it){return "N.º "+it.n+" "+NM[it.n-1]}).join(" · ")));
+if(s&&s.equipo&&s.equipo.m&&s.equipo.m.filter(Boolean).length)c.appendChild(el("div","","👥 "+s.equipo.m.filter(Boolean).join(", ")));if(s&&s.a2&&s.a2.ok)c.appendChild(el("div","","Misión 5A: "+s.a2.st.filter(function(x){return x.d}).length+"/5 etapas · reflexión "+(s.a2.fin.d?"entregada":"pendiente")));c.onclick=function(){sel=i;detail()};g.appendChild(c)})(i);if(sel)ans()}
+var ansBox;function detail(){det.innerHTML="";var c=el("div","c");c.style.marginTop="16px";c.appendChild(el("h2","","Grupo "+sel));ansBox=el("div");c.appendChild(ansBox);
+var n=el("input");n.placeholder="Calificación";var cm=el("textarea");cm.placeholder="Comentario para el grupo (no modifica sus respuestas)";var sv=el("button","btn","Guardar calificación"),ms=el("span");sv.style.marginTop="8px";
+DB.doc("feedback/g"+sel).get().then(function(d){if(d.exists){n.value=d.data().nota||"";cm.value=d.data().comentario||""}});
+var gg=sel;sv.onclick=function(){DB.doc("feedback/g"+gg).set({nota:n.value,comentario:cm.value,updated:Date.now()}).then(function(){ms.textContent=" ✓ Guardado"},function(){ms.textContent=" No se pudo guardar"})};
+c.appendChild(el("h3","","Calificación y comentario"));c.appendChild(n);c.appendChild(cm);c.appendChild(sv);c.appendChild(ms);var rz=el("div");rz.style.marginTop="18px";c.appendChild(rz);resetUI(rz,function(){return gg},"Reiniciar este grupo");det.appendChild(c);ans();det.scrollIntoView({behavior:"smooth"})}
+function ans(){if(!ansBox)return;ansBox.innerHTML="";var s=latest(sel);if(!s){ansBox.appendChild(el("p","","Sin respuestas todavía."));return}
+ansBox.appendChild(el("p","","Equipo: "+((s.equipo&&s.equipo.n)||"(sin nombre)")+" · Integrantes: "+((s.equipo&&s.equipo.m||[]).filter(Boolean).join(", ")||"(sin registrar)")));ansBox.appendChild(el("p","","Caso: "+CN(s.caso)+" · Estado: "+s.estado));s.items.forEach(function(it){ansBox.appendChild(el("b","","N.º "+it.n+". "+NM[it.n-1]));ansBox.appendChild(el("div","",IN[s.caso][it.n-1]));ansBox.appendChild(el("div","an",it.r||"(sin respuesta)"))});ans2(s)}
+function ans2(s){var a=s.a2;ansBox.appendChild(el("h3","","ACTIVIDAD 2 · MISIÓN 5A"));if(!a||!a.ok){ansBox.appendChild(el("p","","Palabra clave: pendiente · Estado general: PENDIENTE"));return}
+ansBox.appendChild(el("p","","Palabra clave validada: "+KW[s.grupo-1]+" · Estado general: "+(s.estado2=="COMPLETADO"?"COMPLETADA":"EN PROGRESO")));
+a.st.forEach(function(x,i){ansBox.appendChild(el("b","",STG[i]+" — "+(x.d?"Completada":"Pendiente")));ansBox.appendChild(el("div","",T2[s.caso][i][0]));ansBox.appendChild(el("div","an",x.r||"(sin respuesta)"))});
+ansBox.appendChild(el("b","","Reflexión final — "+(a.fin.d?"Entregada "+new Date(a.fin.ts).toLocaleString():"Pendiente")));ansBox.appendChild(el("div","",QF[s.caso]));ansBox.appendChild(el("div","an",a.fin.r||"(sin respuesta)"))}
+unsub=subscribePanel(function(){draw();bn("Panel en vivo · actualizado "+new Date().toLocaleTimeString())},function(){bn("Sin permiso para leer los envíos: solo editores o propietaria.",1)})}
+var META={caso:-1,ok:0,equipo:null},ROLLS={},ANS={},BIND={},CUR="home",CURI=0,unsubs=[],tms={},PM={},PR={},PA={};
+function gp(){return "groups/g"+S.grupo}
+function save(){}
+function rebuild(){S.caso=META.caso>=0?META.caso:-1;S.team=META.equipo||null;
+S.items=Object.keys(ROLLS).map(function(k){return ROLLS[k]}).sort(function(a,b){return a.ts<b.ts?-1:1}).slice(0,3).map(function(x){return{n:x.n,ts:x.ts,r:(ANS["d"+x.n]||{}).r||""}});
+var a=a2();a.ok=META.ok?1:0;a.st=[0,1,2,3,4].map(function(i){var x=ANS["s"+i]||{};return{r:x.r||"",d:x.d?1:0,ts:x.ts||""}});var f=ANS.fin||{};a.fin={r:f.r||"",d:f.d?1:0,ts:f.ts||""}}
+function w(path,data,key,now){if(!DB||!S.grupo)return;clearTimeout(tms[key]);var f=function(){tms[key]=0;DB.doc(path).set(data).then(function(){bn("✓ Sincronizado con tu equipo en tiempo real.")},function(){bn("No se pudo guardar (¿tienes permiso de Colaborador en este enlace?).",1)})};if(now)f();else tms[key]=setTimeout(f,700)}
+function wMeta(now){META.grupo=S.grupo;META.updated=Date.now();w(gp(),META,"m",now)}
+function wAns(k,now){ANS[k].updated=Date.now();w(gp()+"/ans/"+k,ANS[k],"a"+k,now)}
+function leave(){unsubs.forEach(function(u){try{u()}catch(e){}});unsubs=[];META={caso:-1,ok:0,equipo:null};ROLLS={};ANS={};BIND={};S.a2=null;S.items=[];S.caso=-1;S.team=null}
+function route(){var t=META.equipo;if(!S.grupo)home();else if(!(t&&t.n&&t.n.trim()))team();else if(!(META.caso>=0))pick();else if(S.a2&&S.a2.fin.d)cierre();else if(S.a2&&S.a2.ok)mis();else work()}
+async function join(g){leave();S.grupo=g;try{localStorage.setItem("grp",g)}catch(e){}
+if(!DB){rebuild();route();return}
+app.innerHTML="";app.appendChild(el("div","c","Conectando con tu equipo…"));
+var n=0,ready,fl={},p=new Promise(function(r){ready=r}),cl=function(d){return JSON.parse(JSON.stringify(d))};
+function once(k){if(!fl[k]){fl[k]=1;if(++n==3)ready()}}
+function after(k){rebuild();if(fl[k])patch();else once(k)}
+function err(){bn("Sin permiso o sin conexión con la base compartida.",1);once("m");once("r");once("a")}
+unsubs.push(DB.doc(gp()).onSnapshot(function(d){var m=tms.m?META:null;META=m||(d.exists?Object.assign({caso:-1,ok:0,equipo:null},cl(d.data())):{caso:-1,ok:0,equipo:null});after("m")},err));
+unsubs.push(DB.collection(gp()+"/rolls").onSnapshot(function(q){var o=ROLLS;ROLLS={};q.docs.forEach(function(x){ROLLS[x.id]=cl(x.data())});Object.keys(o).forEach(function(k){if(tms["r"+o[k].n])ROLLS[k]=o[k]});after("r")},err));
+unsubs.push(DB.collection(gp()+"/ans").onSnapshot(function(q){var o=ANS;ANS={};q.docs.forEach(function(x){ANS[x.id]=cl(x.data())});Object.keys(o).forEach(function(k){if(tms["a"+k])ANS[k]=o[k]});after("a")},err));
+await p;route()}
+function foc(){var a=document.activeElement;return a&&(a.tagName=="TEXTAREA"||a.tagName=="INPUT")}
+function patch(){var c=CUR;if(c=="home"||c=="gate"||c=="panel")return;
+if(!(META.equipo&&META.equipo.n&&META.equipo.n.trim())){if(c!="team"&&!foc())team();return}
+if(!(META.caso>=0)){if(c!="pick"&&c!="team"&&!foc())pick();return}
+if(c=="team"||c=="pick"){if(!foc())c=="team"?team():pick();return}
+if(c=="work")syncDice();else if(c=="gate2"){if(S.a2.ok)mis()}else if(c=="mis")mis();else if(c=="stage"){if(!foc())stage(CURI)}else if(c=="fin"){if(!foc())fin()}}
+function home(){CUR="home";app.innerHTML="";var c=el("div","c");c.appendChild(el("h2","","Selecciona tu grupo"));c.appendChild(el("p","","Todos los integrantes de un equipo deben elegir el mismo grupo desde su propio dispositivo: compartirán el mismo caso y las mismas respuestas en tiempo real."));
+var g=el("div","gr");for(var i=1;i<=5;i++)(function(i){var b=el("button","gb","Grupo "+i);if(S.grupo==i)b.style.borderColor="var(--g)";b.onclick=function(){join(i)};g.appendChild(b)})(i);
+c.appendChild(g);var l=el("button","lk","Acceso docente");l.onclick=gate;c.appendChild(l);app.appendChild(c);if(S.grupo)app.appendChild(nav(null,route,1))}
+function team(){CUR="team";var t=META.equipo||(META.equipo={n:"",m:[""]});if(!t.m||!t.m.length)t.m=[""];S.team=t;app.innerHTML="";var c=el("div","c");c.appendChild(el("h2","","Grupo "+S.grupo+" · Personalicen su equipo"));
+var hd=el("div","q",idl());c.appendChild(hd);var n=el("input");n.placeholder="¡Pónganle un nombre a su equipo!";n.value=t.n;n.oninput=function(){t.n=n.value;hd.textContent=idl();wMeta();refreshNav()};c.appendChild(n);
+c.appendChild(el("h3","","Integrantes del equipo"));var box=el("div");c.appendChild(box);
+function dr(){box.innerHTML="";t.m.forEach(function(x,i){var r=el("div","row"),p=el("input");p.style.flex="1";p.placeholder="Nombre del integrante "+(i+1);p.value=x;p.oninput=function(){t.m[i]=p.value;wMeta()};r.appendChild(p);
+var d=el("button","btn s","✕");d.title="Quitar";d.onclick=function(){t.m.splice(i,1);if(!t.m.length)t.m.push("");wMeta(1);dr()};r.appendChild(d);box.appendChild(r)})}
+dr();var ad=el("button","btn s","+ Agregar integrante");ad.onclick=function(){t.m.push("");dr()};c.appendChild(ad);c.appendChild(el("p","bn","Los datos se guardan y se comparten automáticamente con tu equipo."));app.appendChild(c);
+app.appendChild(nav(home,function(){wMeta(1);route()},function(){return !!t.n.trim()}))}
+function pick(){CUR="pick";app.innerHTML="";app.appendChild(el("h2","",idl()+" · Elige tu caso clínico"));app.appendChild(el("p","bn","Basta con que un integrante seleccione el caso: aparecerá el mismo en los dispositivos de todo el equipo."));var g=el("div","cs");
+CASES.forEach(function(k,i){var b=el("button");b.appendChild(el("small","","CASO "+(i+1)));b.appendChild(el("b","",k[0]));if(META.caso>=0&&META.caso!=i)b.style.opacity=.4;
+b.onclick=function(){if(META.caso>=0&&META.caso!=i)return;if(!(META.caso>=0)){META.caso=i;wMeta(1);rebuild()}work()};g.appendChild(b)});app.appendChild(g);
+if(META.caso>=0)app.appendChild(el("p","bn","El caso de tu equipo ya fue asignado."));app.appendChild(nav(team,META.caso>=0?work:null,META.caso>=0))}
+function card(it,k){var d=el("div","c ch");d.dataset.n=it.n;d.appendChild(el("span","nb","N.º "+it.n));d.appendChild(el("h3","",NM[it.n-1].toUpperCase()));d.appendChild(el("div","",IN[S.caso][it.n-1]));
+var t=el("textarea");t.placeholder="Escribe aquí la respuesta de tu equipo...";t.value=it.r||"";BIND["d"+it.n]=t;
+t.oninput=function(){var key="d"+it.n;ANS[key]={r:t.value,ts:new Date().toISOString()};var x=S.items.filter(function(i){return i.n==it.n})[0];if(x)x.r=t.value;wAns(key);chk()};d.appendChild(t);return d}
+function syncDice(){var cd=$("cards");if(!cd){if(S.items.length)work();return}
+S.items.forEach(function(it,k){if(!cd.querySelector('[data-n="'+it.n+'"]'))cd.appendChild(card(it,k))});
+Array.prototype.slice.call(cd.children).forEach(function(ch){if(!S.items.some(function(i){return i.n==ch.dataset.n}))ch.remove()});
+S.items.forEach(function(it){var t=BIND["d"+it.n];if(t&&document.activeElement!==t)t.value=it.r});prog();chk()}
+function work(){if(!(S.caso>=0)){pick();return}CUR="work";app.innerHTML="";var top=el("div","row");top.appendChild(el("b","",idl()+" · Caso "+(S.caso+1)+". "+CN(S.caso)));app.appendChild(top);
+app.appendChild(el("h2","","CASO CLÍNICO: "+CN(S.caso).toUpperCase()));app.appendChild(el("div","c case",CASES[S.caso][1]));var box=el("div");app.appendChild(box);
+function dice(){box.innerHTML='<h2>¡LANZA EL DADO Y DESCUBRE TU DESAFÍO!</h2><div class="c dice"><div class="die" id="die"></div><button class="btn" id="roll">LANZAR DADO</button><p style="margin:12px 0 0"><b id="cnt"></b></p><div class="bar"><i id="bar"></i></div><div style="color:var(--mut)">Realiza tres lanzamientos y resuelve los desafíos que te correspondan.</div><div id="msg"></div></div><div id="cards"></div><div id="fin"></div>';
+pips(1);BIND={};S.items.forEach(function(it,k){$("cards").appendChild(card(it,k))});prog();chk();var busy=0;
+$("roll").onclick=function(){if(busy||S.items.length>=3)return;busy=1;var d=$("die");d.classList.remove("r");void d.offsetWidth;d.classList.add("r");$("msg").innerHTML="";var j=0,t=setInterval(function(){pips(1+Math.floor(Math.random()*6));if(++j>9){clearInterval(t);var n=1+Math.floor(Math.random()*6);pips(n);busy=0;
+if(S.items.some(function(i){return i.n==n})){$("msg").appendChild(el("div","al","¡Ese desafío ya te salió! Lanza nuevamente para descubrir otro"))}
+else if(S.items.length<3){ROLLS["n"+n]={n:n,ts:new Date().toISOString()};w(gp()+"/rolls/n"+n,ROLLS["n"+n],"r"+n,1);rebuild();syncDice();var c=$("cards").querySelector('[data-n="'+n+'"]');if(c)setTimeout(function(){c.scrollIntoView({behavior:"smooth",block:"center"})},150)}}},80)}}
+if(S.items.length)dice();else{var b=el("button","btn","¡Listo! Ir al dado →");b.style.marginTop="14px";b.onclick=dice;box.appendChild(b)}app.appendChild(nav(pick,null,0))}
+function gate2(){CUR="gate2";var a=a2();if(!done()){work();return}if(a.ok){mis();return}app.innerHTML="";var c=el("div","c");c.appendChild(el("h2","","ACTIVIDAD 2. MISIÓN 5A: ¡LA CONSULTA EVOLUCIONA!"));c.appendChild(el("p","","Ingresa la palabra clave que te proporcionará la docente."));
+var i=el("input");i.placeholder="Palabra clave";c.appendChild(i);var m=el("p","al");m.style.display="none";var b=el("button","btn","Ingresar");b.style.marginTop="10px";
+var go=function(){if(i.value.trim().toUpperCase()===KW[S.grupo-1]){META.ok=1;wMeta(1);rebuild();mis()}else{m.style.display="block";m.textContent="Código incorrecto. Verifica la palabra proporcionada por la docente e inténtalo nuevamente."}};
+b.onclick=go;i.onkeydown=function(e){if(e.key=="Enter")go()};c.appendChild(b);c.appendChild(m);app.appendChild(c);app.appendChild(nav(work,null,0))}
+function stage(i){CUR="stage";CURI=i;var a=a2();if(i>0&&!a.st[i-1].d){mis();return}var s=a.st[i],t2=T2[S.caso][i],k="s"+i;app.innerHTML="";
+app.appendChild(el("p","bn","Misión 5A · "+idl()+" · "+CN(S.caso)+" · Etapa "+(i+1)+" de 5"));app.appendChild(el("h2","",STG[i]));
+var c=el("div","c ch");c.appendChild(el("b","","La docente revela:"));c.appendChild(el("div","q",t2[0]));c.appendChild(el("b","","Reto del equipo:"));c.appendChild(el("div","",t2[1]));
+var t=el("textarea");t.placeholder="Escribe aquí la respuesta de tu equipo...";t.value=s.r;t.readOnly=!!s.d;t.oninput=function(){ANS[k]=Object.assign({},ANS[k],{r:t.value});a.st[i].r=t.value;wAns(k)};c.appendChild(t);
+var m=el("p");if(s.d){m.textContent="✅ Etapa entregada. Puedes consultar tu respuesta."}else{var b=el("button","btn o","LISTO / ENTREGAR RESPUESTA");b.style.marginTop="10px";
+b.onclick=function(){if(!t.value.trim()){m.className="al";m.textContent="Escribe tu respuesta antes de entregarla.";return}ANS[k]={r:t.value,d:1,ts:new Date().toISOString()};wAns(k,1);rebuild();t.readOnly=true;b.remove();m.className="ok";m.textContent=i<4?"✅ Respuesta entregada. Se desbloqueó la etapa "+STG[i+1].slice(0,2)+". Presiona SIGUIENTE.":"✅ Respuesta entregada. Se reveló la reflexión final. Presiona SIGUIENTE.";refreshNav()};c.appendChild(b)}
+c.appendChild(m);app.appendChild(c);var l=el("button","lk","Ver tarjetas de la misión");l.onclick=mis;app.appendChild(l);
+app.appendChild(nav(i==0?mis:function(){stage(i-1)},i<4?function(){stage(i+1)}:fin,function(){return !!S.a2.st[i].d}))}
+function fin(){CUR="fin";var a=a2();if(!a.st[4].d){mis();return}app.innerHTML="";app.appendChild(el("h2","","¡MISIÓN COMPLETADA! REFLEXIONEMOS SOBRE EL ASESORAMIENTO NUTRICIONAL"));
+var c=el("div","c ch");c.appendChild(el("div","q",QF[S.caso]));var t=el("textarea");t.placeholder="Escribe aquí la reflexión de tu equipo...";t.value=a.fin.r;t.readOnly=!!a.fin.d;t.oninput=function(){ANS.fin=Object.assign({},ANS.fin,{r:t.value});a.fin.r=t.value;wAns("fin")};c.appendChild(t);
+var m=el("p");function ok(){m.className="ok";m.textContent="🎉 ¡Felicitaciones! Han finalizado la Misión 5A. Reflexión entregada el "+new Date(S.a2.fin.ts).toLocaleString()+"."}
+if(a.fin.d)ok();else{var b=el("button","btn o","ENTREGAR REFLEXIÓN FINAL");b.style.marginTop="10px";b.onclick=function(){if(!t.value.trim()){m.className="al";m.textContent="Escribe la reflexión antes de entregarla.";return}ANS.fin={r:t.value,d:1,ts:new Date().toISOString()};wAns("fin",1);rebuild();t.readOnly=true;b.remove();ok();setTimeout(cierre,900)};c.appendChild(b)}
+c.appendChild(m);app.appendChild(c);app.appendChild(nav(function(){stage(4)},cierre,function(){return !!S.a2.fin.d}))}
+var _m=mis,_c=cierre;mis=function(){CUR="mis";_m()};cierre=function(){CUR="cierre";_c()};
+function subscribePanel(cb,er){var us=[],cl=function(d){return JSON.parse(JSON.stringify(d))};
+us.push(DB.collection("groups").onSnapshot(function(q){PM={};q.docs.forEach(function(x){PM[x.id]=cl(x.data())});bs();cb()},er));
+for(var g=1;g<=5;g++)(function(id){us.push(DB.collection("groups/"+id+"/rolls").onSnapshot(function(q){PR[id]={};q.docs.forEach(function(x){PR[id][x.id]=cl(x.data())});bs();cb()},er));
+us.push(DB.collection("groups/"+id+"/ans").onSnapshot(function(q){PA[id]={};q.docs.forEach(function(x){PA[id][x.id]=cl(x.data())});bs();cb()},er))})("g"+g);
+return function(){us.forEach(function(u){u()})}}
+function bs(){subs=[];Object.keys(PM).forEach(function(id){var m=PM[id],R=PR[id]||{},A=PA[id]||{};
+var items=Object.keys(R).map(function(k){return R[k]}).sort(function(a,b){return a.ts<b.ts?-1:1}).slice(0,3).map(function(x){return{n:x.n,ts:x.ts,r:(A["d"+x.n]||{}).r||""}});var f=A.fin||{};
+var ao=m.ok?{ok:1,st:[0,1,2,3,4].map(function(i){var x=A["s"+i]||{};return{r:x.r||"",d:x.d?1:0,ts:x.ts||""}}),fin:{r:f.r||"",d:f.d?1:0,ts:f.ts||""}}:null;
+subs.push({_id:id,grupo:m.grupo,caso:m.caso,equipo:m.equipo,items:items,a2:ao,updated:m.updated||0,estado:(items.length==3&&items.every(function(i){return i.r&&i.r.trim()}))?"COMPLETADO":"EN PROGRESO",estado2:ao?(ao.fin.d?"COMPLETADO":"EN PROGRESO"):"PENDIENTE"})})}
+function resetUI(box,which,label){var b=el("button","btn s",label);box.appendChild(b);
+b.onclick=function(){b.hidden=true;var g0=which();var w2=el("div","al","⚠ Se borrarán de forma permanente el nombre del equipo, el caso y todas las respuestas "+(g0?"del Grupo "+g0:"de los 5 grupos")+". ");
+var y=el("button","btn o","Sí, borrar"),n=el("button","btn s","Cancelar");w2.appendChild(document.createElement("br"));y.style.margin="8px 8px 0 0";n.style.marginTop="8px";w2.appendChild(y);w2.appendChild(n);box.appendChild(w2);
+n.onclick=function(){w2.remove();b.hidden=false};
+y.onclick=async function(){y.disabled=true;Object.keys(tms).forEach(function(k){clearTimeout(tms[k]);tms[k]=0});var no=function(){};
+try{var gs=g0?[g0]:[1,2,3,4,5];for(var gi=0;gi<gs.length;gi++){var id="g"+gs[gi],p="groups/"+id;
+for(var k in(PR[id]||{}))await DB.doc(p+"/rolls/"+k).delete();for(var k2 in(PA[id]||{}))await DB.doc(p+"/ans/"+k2).delete();
+await DB.doc(p).delete().catch(no);await DB.doc("feedback/"+id).delete().catch(no)}
+if(!g0||S.grupo==g0){leave();S.grupo=0;try{localStorage.removeItem("grp")}catch(e){}}
+w2.textContent="✓ Reiniciado. Los dispositivos conectados volverán a pedir nombre de equipo y caso.";b.hidden=false}catch(e){w2.textContent="No se pudo reiniciar: "+((e&&e.message)||"error");b.hidden=false}}}}
+home();
+(async function(){try{var c=window.claude;if(!c){bn("Sin base compartida: lo que escriban NO se guarda ni llega a la docente.",1);return}
+var d=await c.use("db");if(!d){bn("Sin base compartida (inicia sesión en Claude y abre el enlace compartido). Lo que escriban NO llega a la docente.",1);return}
+DB=d;bn("Conectado: tu equipo se sincroniza en tiempo real.");var g=S.grupo;if(!g){try{g=+localStorage.getItem("grp")||0}catch(e){}}if(g)join(g)}catch(e){bn("No se pudo conectar con la base compartida.",1)}})();
+</script></body></html>
